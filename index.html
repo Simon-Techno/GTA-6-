@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171827">
+<title>Shymkent — City Menu</title>
+<link rel="preconnect" href="https://tiles.openfreemap.org"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <section id="pauseScreen" class="pause-screen">
+    <div class="scene-blur"></div><div class="scene-grain"></div>
+    <aside class="pause-sidebar">
+      <div class="vi-logo">VI<span>.</span></div>
+      <nav class="pause-nav" aria-label="Pause menu">
+        <button class="pause-item active" data-open="map"><span class="nav-icon">◧</span>Map</button>
+        <button class="pause-item" data-open="brief"><span class="nav-icon">▤</span>Brief</button>
+        <button class="pause-item" data-open="progress"><span class="nav-icon">◷</span>Progress</button>
+        <button class="pause-item"><span class="nav-icon">♧</span>Store</button>
+        <button class="pause-item"><span class="nav-icon">ⓘ</span>Help</button>
+        <button class="pause-item"><span class="nav-icon">▣</span>Photo Studio</button>
+        <button class="pause-item"><span class="nav-icon">☷</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom">SHYMKENT · KAZAKHSTAN</div>
+    </aside>
+    <div class="pause-content"><div class="pause-heading">PAUSED</div><div class="pause-rule"></div><div class="pause-actions"><button data-open="map">Open Map <span>↗</span></button><button data-open="brief">View Brief <span>↗</span></button><button data-open="progress">City Progress <span>↗</span></button></div><div class="pause-footer">SELECT <kbd>↵</kbd> &nbsp; BACK <kbd>ESC</kbd></div></div>
+  </section>
+
+  <main id="gameMenu" class="game-menu hidden">
+    <header class="topbar">
+      <div class="clock"><span id="clock">03:51 PM</span><small>SHYMKENT TIME</small></div>
+      <div class="tabs"><button class="tab active" data-tab="map">MAP</button><button class="tab" data-tab="brief">BRIEF</button><button class="tab" data-tab="progress">PROGRESS</button></div>
+      <div class="top-right"><span class="weather-dot"></span><span>SHYMKENT</span><b>₸ 0</b></div>
+    </header>
+
+    <section id="mapPage" class="page map-page">
+      <div id="map"></div><div class="map-vignette"></div>
+      <div class="map-left-tools">
+        <button class="tool active" title="Recenter" id="recenter">➤</button>
+        <button class="tool active" title="Map" id="mapTool">◧</button>
+        <button class="tool" title="Places" id="placesTool">♧</button>
+        <button class="tool" title="Search" id="searchTool">⌕</button>
+        <button class="tool" title="Vehicles" id="vehicleTool">▱</button>
+        <button class="tool" title="Food" id="foodTool">♨</button>
+      </div>
+      <div class="map-search hidden" id="searchPanel"><input id="searchInput" placeholder="Search Shymkent places…"><button id="searchGo">GO</button></div>
+      <div class="map-info" id="mapInfo"><div class="info-kicker">CITY GUIDE · KAZAKHSTAN</div><div class="info-title">SHYMKENT</div><div class="info-copy">Explore the city. Select a place on the map to inspect it.</div><div class="info-coords" id="coords">42.3417° N &nbsp; 69.5901° E</div></div>
+      <div class="map-controls"><button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="toggle3d">3D VIEW <b>R3</b></button><button id="addMarker">ADD MARKER <b>×</b></button><button id="setDestination">SET DESTINATION <b>↵</b></button><button id="exitMap">EXIT <b>○</b></button></div>
+      <div class="map-scale">OPENFREEMAP · © OPENSTREETMAP CONTRIBUTORS</div>
+      <div class="map-toast" id="toast"></div>
+    </section>
+
+    <section id="briefPage" class="page content-page hidden">
+      <div class="page-title-row"><div><div class="eyebrow">FIELD NOTES / 01</div><h1>THE CITY BRIEF</h1><p>A quick introduction to Shymkent.</p></div><div class="pink-mark">BRIEF</div></div>
+      <div class="brief-hero"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85" alt="City skyline at dusk"><div class="hero-shade"></div><div class="hero-caption"><span>THE THIRD LARGEST CITY</span><h2>SHYMKENT, KAZAKHSTAN</h2><p>A southern crossroads with a long history, busy streets and a growing urban landscape.</p></div></div>
+      <div class="brief-stats"><div><b>220+</b><span>YEARS OF MODERN CITY HISTORY*</span></div><div><b>03</b><span>URBAN DISTRICTS*</span></div><div><b>17°</b><span>MAP STARTING BEARING</span></div><small>*Illustrative interface content; verify before publication.</small></div>
+    </section>
+
+    <section id="progressPage" class="page content-page hidden">
+      <div class="page-title-row"><div><div class="eyebrow">COLLECTION / 03</div><h1>CITY PROGRESS</h1><p>Explore the categories that make up the city.</p></div><div class="pink-mark">PROGRESS</div></div>
+      <div class="progress-grid">
+        <button class="photo-frame" data-category="stats"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80" alt="City skyline"><span class="frame-number">01 / 04</span><span class="frame-label">STATS</span><span class="frame-sub">CITY DATA & DISCOVERY</span><i>↗</i></button>
+        <button class="photo-frame" data-category="vehicles"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Sports car"><span class="frame-number">02 / 04</span><span class="frame-label">VEHICLES</span><span class="frame-sub">TRANSPORT & MOBILITY</span><i>↗</i></button>
+        <button class="photo-frame" data-category="weapons"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80" alt="Dark cinematic equipment display"><span class="frame-number">03 / 04</span><span class="frame-label">WEAPONS</span><span class="frame-sub">COLLECTION CATEGORY</span><i>↗</i></button>
+        <button class="photo-frame" data-category="animals"><img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1000&q=80" alt="Wild animals"><span class="frame-number">04 / 04</span><span class="frame-label">ANIMALS</span><span class="frame-sub">WILDLIFE & NATURE</span><i>↗</i></button>
+      </div>
+      <div class="progress-foot">SELECT A FRAME TO VIEW ITS COLLECTION <span>SHYMKENT · 2026</span></div>
+    </section>
+
+    <section id="detailPage" class="page content-page hidden">
+      <button class="back-link" id="backProgress">← BACK TO PROGRESS</button>
+      <div class="detail-layout"><div class="detail-image"><img id="detailImage" src="" alt=""><div class="detail-index" id="detailIndex">01 / 04</div></div><div class="detail-copy"><div class="eyebrow">CITY COLLECTION</div><h1 id="detailTitle">STATS</h1><p id="detailDescription">Explore city information and discoveries.</p><div class="detail-lines"><div><span>STATUS</span><b>IN DEVELOPMENT</b></div><div><span>LOCATION</span><b>SHYMKENT, KZ</b></div><div><span>COLLECTED</span><b>—</b></div></div></div></div>
+    </section>
+    <footer class="bottom-hints"><span><kbd>ESC</kbd> BACK</span><span><kbd>W A S D</kbd> MOVE MAP</span><span><kbd>SCROLL</kbd> ZOOM</span><span class="sound-status" id="soundStatus">SOUND ON</span></footer>
+  </main>
+  <button id="soundToggle" class="sound-toggle" title="Toggle interface sounds">♪</button>
+</div>
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+<script src="./app.js"></script>
+</body></html>
