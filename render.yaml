@@ -1,5 +1,0 @@
-services:
-  - type: web
-    name: shymkent-vi-site
-    runtime: static
-    staticPublishPath: .
